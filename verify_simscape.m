@@ -1,0 +1,7 @@
+function x = verify_simscape(days)
+%VERIFY_SIMSCAPE  Repeat the daily-plan operation in plant.slx and compare hydrogen and cost.
+S = load('results/operation.mat'); p = plant_params(); a = S.a; z = S.z; n = 24*days; E = z(4); c = p.c; V = cell_voltage(c,c.ir,c.T,c.p); Ns = E*1000*c.conv*(1-c.bop)/(c.ir*1000*V); t = (0:n-1)'*3600; wx = [t a.e(1:n) a.g(1:n) S.w.price(1:n) S.w.T(1:n)+273.15]; wx(end+1,:) = wx(end,:); wx(end,1) = n*3600;
+load_system(fullfile(fileparts(mfilename('fullpath')),'plant.slx')); in = Simulink.SimulationInput('plant'); fc = z*p.cost'/8760; for q = {'p',rmfield(p,'name');'wx',wx;'E',E;'Ns',Ns;'fixcost',fc}', in = in.setVariable(q{1},q{2}); end, o = sim(in); [~,j] = unique(o.tout,'last'); y = o.yout(j,:);
+h = max(0,min(p.a.*a.e(1:n)+p.b*E,[],2)); x.h2 = 100*(y(end,1)/sum(h)-1); C = sum(a.g(1:n).*(S.w.price(1:n)+p.fee))/1000+fc*n+p.water*sum(h); x.cost = 100*(y(end,2)/C-1); x.lcoh = [y(end,2)/y(end,1) C/sum(h)]; close_system('plant',0);
+f = figure('Visible','off','Position',[0 0 950 480]); k = 1:min(n,24*14); subplot(3,1,1); stairs(k/24,[a.e(k) a.g(k)]/1000); ylabel('MW'); legend('Electrolyser','From grid'); grid on; title('Berlin, first two weeks of 2023'); subplot(3,1,2); stairs(k/24,S.w.price(k)); ylabel('EUR/MWh'); grid on; subplot(3,1,3); plot((0:k(end))/24,y(1:k(end)+1,1),k/24,cumsum(h(k)),'k--'); ylabel('Hydrogen (kg)'); xlabel('Day'); legend('Simscape','Planning model','Location','northwest'); grid on; print(f,'-dpng','-r130','results/operation.png');
+end
