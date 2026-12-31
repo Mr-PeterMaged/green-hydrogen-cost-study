@@ -19,9 +19,9 @@ Hydrogen cost in EUR per kg, 2023 prices and weather:
 | Milan | 9.77 | 9.66 | **7.66** | 12.59 |
 
 - **Wind makes hydrogen cheap.** The windy North Sea sites win. Milan, with little wind, is the most expensive.
-- **Going off-grid costs 11 to 24% more** at six of the sites, and 64% more in Milan.
+- **Going off-grid costs 13 to 24% more** at six of the sites, and 64% more in Milan.
 - **Store hydrogen, not electricity.** The best plants use a tank and almost never a battery.
-- **Grid hydrogen misses the EU limit almost everywhere.** It needs about 53 kWh per kg, so the 3.38 kg CO2 per kg threshold is met only below 0.064 kg CO2 per kWh. With solar and wind, Berlin can use a grid up to 0.30.
+- **Grid hydrogen is only green on a very clean grid.** It needs about 53 kWh per kg, so the 3.38 kg CO2 per kg threshold is met only below 0.064 kg CO2 per kWh. With solar and wind, Berlin can use a grid up to 0.30.
 - **Biggest cost drivers in Berlin:** electrolyser cost, wind speed and wind turbine cost. A 30% change in any of them moves the result by about 0.4 to 0.6 EUR per kg.
 
 ![Sensitivity](results/sensitivity.png)
